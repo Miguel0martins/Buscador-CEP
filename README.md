@@ -18,8 +18,7 @@ Aplicação de console em Java que consulta um CEP na API ViaCEP, mostra o ender
 1. Clone o repositório.
 2. Adicione o `gson-2.10.1.jar` ao classpath do projeto.
 3. Execute a classe `principal`.
-4. Digite um CEP com 8 números, sem hífen.
-
+4. Digite um CEP com 8 números, com ou sem hífen (ex.: `01310100` ou `01310-100`).
 ## Exemplo de uso
 Entrada: `01310100`
 

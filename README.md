@@ -28,10 +28,8 @@ Saída no console:
 O programa também gera um arquivo `SP.json` com os mesmos dados.
 
 ## Limitações conhecidas
-- CEP inexistente retorna os campos como `null` e o tratamento ainda não foi implementado.
 - O arquivo é nomeado com a UF (por exemplo `SP.json`), então uma nova consulta do mesmo estado sobrescreve a anterior.
 - Comportamento com CEP digitado com hífen: <preencha depois de testar>.
 
 ## Próximos passos
-- Tratar CEP inválido ou inexistente.
 - Nomear o arquivo com o próprio CEP.

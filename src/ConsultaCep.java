@@ -1,11 +1,10 @@
 import com.google.gson.Gson;
-
+import com.google.gson.JsonSyntaxException;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-
 import static java.net.http.HttpClient.newHttpClient;
 
 
@@ -25,9 +24,15 @@ public class ConsultaCep {
             HttpResponse<String> response = HttpClient
                     .newHttpClient()
                     .send(request, HttpResponse.BodyHandlers.ofString());
-            return new Gson().fromJson(response.body(), Endereco.class);
-        } catch (Exception e) {
-            throw new RuntimeException("Não foi possivel obter endereço a Parti desse CEP");
+            Endereco endereco1 = new Gson().fromJson(response.body(), Endereco.class);
+
+            if (endereco1.localidade() == null) {
+                throw new RuntimeException("CEP não encontrado");
+            }
+            return endereco1;
+        } catch (IOException | InterruptedException | JsonSyntaxException e) {
+            throw new RuntimeException("Não foi possível obter o endereço a partir desse CEP.");
+
         }
     }
 }

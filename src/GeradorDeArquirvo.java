@@ -12,7 +12,5 @@ public class GeradorDeArquirvo {
         FileWriter escrita = new FileWriter(endereco.uf() + ".json");
         escrita.write(gson.toJson(endereco));
         escrita.close();
-
-
     }
 }
